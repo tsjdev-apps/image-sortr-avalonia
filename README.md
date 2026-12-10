@@ -22,7 +22,7 @@ The project is aimed at everyday image-organization jobs such as sorting travel 
 - Write a localized result summary to the processing history when a batch completes
 - Use English or German automatically based on the operating system UI language
 - Follow the operating system light or dark appearance
-- Support `.jpg`, `.jpeg`, `.png`, `.gif`, `.bmp`, `.tif`, `.tiff`, `.webp`, and `.avif`
+- Support common raster image formats and RAW formats including `.rw2`, `.dng`, `.arw`, `.cr2`, `.cr3`, `.nef`, `.raf`, and `.orf`
 
 > Note: the current sorting workflow processes files from the selected input folder only. It does not recurse into nested subfolders.
 
@@ -134,8 +134,24 @@ Image Sortr currently accepts the following input file types:
 - `.tiff`
 - `.webp`
 - `.avif`
+- `.3fr`
+- `.arw`
+- `.cr2`
+- `.cr3`
+- `.crw`
+- `.crx`
+- `.dng`
+- `.gpr`
+- `.kdc`
+- `.nef`
+- `.orf`
+- `.pef`
+- `.raf`
+- `.rw2`
+- `.rwl`
+- `.srw`
 
-Capture-date EXIF metadata is most common in JPEG and TIFF images. Sorted output files keep their original names and extensions.
+Capture-date EXIF metadata is supported in JPEG, TIFF, and many camera RAW formats. Sorted output files keep their original names and extensions.
 
 ## Getting Started
 

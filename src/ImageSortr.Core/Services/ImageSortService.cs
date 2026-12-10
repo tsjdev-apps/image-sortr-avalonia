@@ -12,12 +12,28 @@ public sealed class ImageSortService(
 {
     private static readonly FrozenSet<string> SupportedExtensions = new[]
     {
+        ".3fr",
         ".avif",
+        ".arw",
         ".bmp",
+        ".cr2",
+        ".cr3",
+        ".crw",
+        ".crx",
+        ".dng",
         ".gif",
+        ".gpr",
         ".jpeg",
         ".jpg",
+        ".kdc",
+        ".nef",
+        ".orf",
+        ".pef",
         ".png",
+        ".raf",
+        ".rw2",
+        ".rwl",
+        ".srw",
         ".tif",
         ".tiff",
         ".webp"
