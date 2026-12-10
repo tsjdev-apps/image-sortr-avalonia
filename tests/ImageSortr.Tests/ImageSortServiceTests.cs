@@ -32,6 +32,30 @@ public sealed class ImageSortServiceTests
         Assert.All(result.Files, file => Assert.Equal(SortFileStatus.Copied, file.Status));
     }
 
+    [Theory]
+    [InlineData("lumix.RW2")]
+    [InlineData("camera.dng")]
+    [InlineData("camera.arw")]
+    [InlineData("camera.cr3")]
+    [InlineData("camera.nef")]
+    [InlineData("camera.raf")]
+    [InlineData("camera.orf")]
+    public async Task SortAsyncCopiesSupportedRawFilesAndPreservesNames(string fileName)
+    {
+        using TestWorkspace workspace = new();
+        _ = workspace.CreateSourceFile(fileName, "raw content");
+
+        SortResult result = await CreateService().SortAsync(
+            CreateOptions(workspace),
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        string destinationFile = Path.Combine(workspace.TargetFolder, "2026-06-20", fileName);
+        Assert.Equal(1, result.TotalFiles);
+        Assert.Equal(1, result.CopiedFiles);
+        Assert.True(File.Exists(destinationFile));
+        Assert.Equal("raw content", await File.ReadAllTextAsync(destinationFile, TestContext.Current.CancellationToken));
+    }
+
     [Fact]
     public async Task SortAsyncCreatesOptionalNameFolderInsideTheDateFolderWhenNoMatchExists()
     {
